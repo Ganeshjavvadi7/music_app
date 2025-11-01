@@ -1,0 +1,188 @@
+{
+	"info": {
+		"_postman_id": "890df6f9-eb8c-48fc-9aa1-13353cb0240b",
+		"name": "Music App Backend",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28589988"
+	},
+	"item": [
+		{
+			"name": "Register User",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"username\": \"ABD\",\n  \"displayName\": \"ABD\",\n  \"email\": \"ABD@gmail.com\"\n}\n"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/users/register",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"users",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Song (Admin only)",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "username",
+							"value": "{{admin_username}}",
+							"type": "string"
+						},
+						{
+							"key": "password",
+							"value": "{{admin_password}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"channa mereya\",\n  \"artist\": \"arijit singh\",\n  \"genre\": \"melody\",\n  \"durationSeconds\": 240\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/songs/add",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"songs",
+						"add"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List Songs",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/songs",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"songs"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Playlist",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/playlists/create?username=ABD&name=MyFavs",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"playlists",
+						"create"
+					],
+					"query": [
+						{
+							"key": "username",
+							"value": "ABD"
+						},
+						{
+							"key": "name",
+							"value": "MyFavs"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Song to Playlist",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/playlists/{{playlistId}}/add?songId={{songId}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"playlists",
+						"{{playlistId}}",
+						"add"
+					],
+					"query": [
+						{
+							"key": "songId",
+							"value": "{{songId}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "View Playlists by User",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/playlists/by-user?username={{username}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"playlists",
+						"by-user"
+					],
+					"query": [
+						{
+							"key": "username",
+							"value": "{{username}}"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
